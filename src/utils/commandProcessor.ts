@@ -28,6 +28,7 @@ export class CommandProcessor {
         '  skills      - View my technical skills',
         '  projects    - Browse my projects',
         '  resume      - View/download my resume',
+        '  download    - Direct resume download',
         '  contact     - Get my contact information',
         '  education   - View my educational background',
         '  clear       - Clear the terminal screen',
@@ -66,7 +67,7 @@ export class CommandProcessor {
       const skills = skillsData.categories;
       const output: string[] = ['🛠️  Technical Skills:', ''];
 
-      Object.entries(skills).forEach(([key, category]) => {
+      Object.entries(skills).forEach(([, category]) => {
         output.push(`${category.title}:`);
         category.items.forEach(skill => {
           const levelBar = this.getLevelBar(skill.level);
@@ -108,12 +109,28 @@ export class CommandProcessor {
     // Resume command
     this.commands.set('resume', () => {
       const resume = personalData.resume;
+
+      // Trigger download automatically
+      if (typeof window !== 'undefined') {
+        const link = document.createElement('a');
+        link.href = resume.downloadUrl;
+        link.download = resume.filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       const output = [
-        '📄 Resume Information:',
+        '📄 Resume Download Started!',
         '',
         `📁 Filename: ${resume.filename}`,
         `📅 Last Updated: ${resume.lastUpdated}`,
-        `🔗 Download: ${resume.downloadUrl}`,
+        `📥 Download should start automatically...`,
+        '',
+        '💡 If download doesn\'t start:',
+        `   • Right-click this link: ${resume.downloadUrl}`,
+        `   • Select "Save link as..." or "Download"`,
+        `   • Or copy the URL and paste in new tab`,
         '',
         '💼 Quick Summary:',
         `🎓 ${personalData.education.degree}`,
@@ -132,6 +149,37 @@ export class CommandProcessor {
       }
 
       return { output };
+    });
+
+    // Download command (direct resume download)
+    this.commands.set('download', () => {
+      const resume = personalData.resume;
+
+      // Trigger download automatically
+      if (typeof window !== 'undefined') {
+        const link = document.createElement('a');
+        link.href = resume.downloadUrl;
+        link.download = resume.filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      return {
+        output: [
+          '📥 Resume Download Started!',
+          '',
+          `📄 ${resume.filename}`,
+          `📅 Last Updated: ${resume.lastUpdated}`,
+          '',
+          '✅ Your download should begin shortly...',
+          '',
+          '💡 If download doesn\'t start automatically:',
+          '   • Check your browser\'s download settings',
+          '   • Ensure pop-ups are allowed for this site',
+          '   • Try the "resume" command for alternative options',
+        ],
+      };
     });
 
     // Contact command

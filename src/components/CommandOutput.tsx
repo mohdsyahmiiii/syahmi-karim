@@ -32,13 +32,107 @@ const CommandOutput: React.FC<CommandOutputProps> = ({ lines, isTyping, theme })
       // Format project/skill items with arrows
       return content.replace(/→/g, '→');
     }
-    
+
     if (type === 'output' && content.includes('├─') || content.includes('└─')) {
       // Format tree-like structures
       return content;
     }
 
     return content;
+  };
+
+  const renderContentWithLinks = (content: string, type: TerminalLine['type']) => {
+    // Check if content contains download links
+    const downloadLinkRegex = /🔗 Download: (\/[^\s]+)/;
+
+    if (downloadLinkRegex.test(content)) {
+      const match = content.match(downloadLinkRegex);
+      if (match) {
+        const [fullMatch, downloadUrl] = match;
+        const beforeLink = content.substring(0, content.indexOf(fullMatch));
+        const afterLink = content.substring(content.indexOf(fullMatch) + fullMatch.length);
+
+        return (
+          <span style={{ whiteSpace: 'pre-wrap' }}>
+            {beforeLink}
+            <span>🔗 Download: </span>
+            <button
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = downloadUrl.split('/').pop() || 'resume.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              className="underline hover:opacity-80 cursor-pointer"
+              style={{
+                color: theme.colors.accent,
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                font: 'inherit',
+              }}
+            >
+              {downloadUrl}
+            </button>
+            {afterLink}
+          </span>
+        );
+      }
+    }
+
+    // Handle regular URLs (make them clickable)
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const hasUrls = urlRegex.test(content);
+
+    if (hasUrls) {
+      // Reset regex lastIndex
+      urlRegex.lastIndex = 0;
+      const parts: React.ReactNode[] = [];
+      let lastIndex = 0;
+      let match;
+
+      while ((match = urlRegex.exec(content)) !== null) {
+        // Add text before the URL
+        if (match.index > lastIndex) {
+          parts.push(content.substring(lastIndex, match.index));
+        }
+
+        // Add the clickable URL
+        parts.push(
+          <a
+            key={match.index}
+            href={match[0]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:opacity-80"
+            style={{ color: theme.colors.accent }}
+          >
+            {match[0]}
+          </a>
+        );
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      // Add remaining text
+      if (lastIndex < content.length) {
+        parts.push(content.substring(lastIndex));
+      }
+
+      return (
+        <span style={{ whiteSpace: 'pre-wrap' }}>
+          {parts}
+        </span>
+      );
+    }
+
+    return (
+      <span style={{ whiteSpace: 'pre-wrap' }}>
+        {formatContent(content, type)}
+      </span>
+    );
   };
 
   const shouldAnimate = (index: number) => {
@@ -90,9 +184,7 @@ const CommandOutput: React.FC<CommandOutputProps> = ({ lines, isTyping, theme })
                     }}
                   />
                 ) : (
-                  <span style={{ whiteSpace: 'pre-wrap' }}>
-                    {formatContent(line.content, line.type)}
-                  </span>
+                  renderContentWithLinks(line.content, line.type)
                 )}
               </div>
             )}

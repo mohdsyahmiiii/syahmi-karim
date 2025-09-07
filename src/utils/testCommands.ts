@@ -125,7 +125,7 @@ export const testThemeSystem = () => {
   console.log('🎨 Testing theme system...\n');
 
   try {
-    const { themes, getTheme } = require('../data/themes');
+    const { getTheme } = require('../data/themes');
     
     const themeNames = ['dark', 'hacker', 'cyberpunk', 'retro', 'vscode'];
     

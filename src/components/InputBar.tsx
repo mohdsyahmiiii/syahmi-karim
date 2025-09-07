@@ -238,7 +238,7 @@ const InputBar: React.FC<InputBarProps> = ({
       {/* Quick Commands (Mobile) */}
       <div className="quick-commands mt-3 md:hidden">
         <div className="flex flex-wrap gap-2">
-          {['help', 'about', 'skills', 'projects', 'contact'].map((cmd) => (
+          {['help', 'about', 'skills', 'projects', 'download', 'contact'].map((cmd) => (
             <button
               key={cmd}
               onClick={() => !disabled && onCommand(cmd)}
