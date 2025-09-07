@@ -1,0 +1,64 @@
+{
+  "about": {
+    "name": "Mohamad Syahmi bin Abdul Karim",
+    "title": "Computer Science Student & Full-Stack Developer",
+    "university": "Universiti Teknologi MARA (UiTM) Kampus Jasin, Melaka",
+    "program": "Bachelor of Computer Science (Hons.) Netcentric Computing",
+    "year": "Final Year",
+    "location": "Kuantan, Pahang",
+    "bio": [
+      "Hi, I'm Mohd Syahmi 👋",
+      "",
+      "Final year Computer Science (Netcentric Computing) student at UiTM Jasin Malacca with a passion for",
+      "web and mobile app development. I love building innovative solutions",
+      "that solve real-world problems.",
+      "",
+      "Currently seeking an internship placement from",
+      "15 September to 19 December 2025",
+      "to apply technical expertise and gain industry experience.",
+      "",
+      "When I'm not coding, you can find me exploring new technologies,",
+      "contributing to open-source projects, or learning about the latest",
+      "trends in web and mobile app development."
+    ],
+    "interests": [
+      "Full-Stack Web Development",
+      "Mobile App Development",
+      "Software Development",
+      "Software Testing",
+      "Cybersecurity"
+    ],
+    "currentFocus": [
+      "Preparing for internships"
+    ]
+  },
+  "contact": {
+    "email": "mohamad.syahmi77@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/mohdsyahmiabdulkarim/",
+    "github": "https://github.com/mohdsyahmiiii",
+    "portfolio": "https://syahmi-karim.vercel.app",
+    "location": "Kuantan, Pahang",
+    "availability": "Available for internships and part-time opportunities"
+  },
+  "education": {
+    "degree": "Bachelor of Computer Science (Hons.) Netcentric Computing",
+    "university": "Universiti Teknologi MARA (UiTM) Kampus Jasin, Melaka",
+    "duration": "2022 - 2026",
+    "relevantCourses": [
+      "Object-Oriented Programming",
+      "Dynamic Web Application Development",
+      "Web Engineering",
+      "Web Application Security",
+      "Front-End Technology",
+      "Mobile Technology and Development",
+      "Back-End Technology",
+      "Mobile Cloud Computing",
+      "Internet of Things(IOT)"
+    ]
+  },
+  "resume": {
+    "filename": "RESUME MOHAMAD SYAHMI BIN ABDUL KARIM.pdf",
+    "lastUpdated": "September 2025",
+    "downloadUrl": "/resume/RESUME MOHAMAD SYAHMI BIN ABDUL KARIM.pdf"
+  }
+}

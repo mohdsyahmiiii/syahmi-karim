@@ -1,0 +1,45 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Rentify",
+      "description": "A Web-Based Rental Platform With Integrated Payment System And Telegram Bot",
+      "longDescription": "Full-stack rental management system featuring property listings, booking system, payment integration, and real-time notifications. Includes admin dashboard for property management and user authentication.",
+      "technologies": ["Next.js", "Supabase", "Telegram Bot", "Stripe", "Deepseek AI"],
+      "status": "Completed",
+      "year": "2025",
+      "category": "Web App",
+      "features": [
+        "Item listing and search",
+        "Rental management system",
+        "Payment gateway integration",
+        "Real-time notifications",
+        "AI-Generated Rental Agreements",
+        "User dashboard",
+        "User authentication"
+      ],
+      "github": "https://github.com/mohdsyahmiiii/rentify_official",
+      "demo": "https://rentify-official.vercel.app/",
+      "image": "/projects/rentify.png"
+    },
+    {
+      "id": 2,
+      "name": "RekaCerita",
+      "description": "A comprehensive content management platform that combines powerful functionality with beautiful, modern design.",
+      "longDescription": "Built with Laravel and featuring a custom design system, it provides everything you need to create, manage, and share digital stories.",
+      "technologies": ["Laravel", "MySQL", "CSS"],
+      "status": "Completed",
+      "year": "2025",
+      "category": "Web App",
+      "features": [
+        "Authentication System (Built from Scratch)",
+        "User Management",
+        "Content Management",
+        "Public Interface",
+        "Dashboard & Analytics"
+      ],
+      "github": "https://github.com/mohdsyahmiiii/RekaCerita",
+      "image": "/projects/RekaCerita.png"
+    }
+  ]
+}
